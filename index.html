@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrevista estructurada · Proyectos culturales y emprendimientos</title>
   <link rel="stylesheet" href="style.css">
+  <!-- SortableJS para las listas arrastrables -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 </head>
 <body>
   <header>
-    <h1>Entrevista</h1>
+    <h1>Entrevista estructurada</h1>
     <p class="subtitle">
       Plataforma de coordinación y vinculación de proyectos culturales y emprendimientos.
       Duración estimada: 20–30 minutos. Los datos se usarán de forma agregada y confidencial.
@@ -16,9 +18,9 @@
   </header>
 
   <main>
-    <form id="entrevista-form" action="https://script.google.com/macros/s/AKfycbzIPyGWVMbX57DLjlfUIZpkEwT5I6RDd1ZNM6usGoJ1m7bI9UMrScXjJz2R6TVcv1Dg/exec" method="POST">
+    <form id="entrevista-form" action="PEGA_AQUI_TU_URL_DE_APPS_SCRIPT" method="POST" novalidate>
 
-      <!-- ==================== SECCIÓN 0: CONSENTIMIENTO Y CLASIFICACIÓN ==================== -->
+      <!-- ==================== PÁGINA 0: CONSENTIMIENTO ==================== -->
       <section class="form-section" id="seccion-consentimiento">
         <h2>0. Consentimiento y clasificación</h2>
 
@@ -30,6 +32,9 @@
             <option value="No">No</option>
           </select>
         </label>
+        <p id="consent-message" class="consent-warning" style="display:none;">
+          Gracias por su tiempo. Si no desea participar, no necesita completar el resto del formulario.
+        </p>
 
         <label>
           0.2 ¿Qué segmento representa? *
@@ -58,13 +63,20 @@
           <input type="tel" name="telefono">
         </label>
 
+        <!-- ↓↓↓ Pregunta 0.6 dividida en dos ↓↓↓ -->
         <label>
-          0.6 Ciudad/región y nicho o temática principal
-          <input type="text" name="ciudad_nicho">
+          0.6 Ciudad o región
+          <input type="text" name="ciudad_region">
         </label>
 
         <label>
-          0.7 ¿Cuánto tiempo lleva operando?
+          0.7 Nicho o temática principal
+          <input type="text" name="nicho_tematica">
+        </label>
+        <!-- ↑↑↑ fin de la división ↑↑↑ -->
+
+        <label>
+          0.8 ¿Cuánto tiempo lleva operando?
           <select name="tiempo_operando">
             <option value="">Seleccione…</option>
             <option>Menos de 6 meses</option>
@@ -75,7 +87,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 1: BLOQUE COMÚN ==================== -->
+      <!-- ==================== PÁGINA 1: BLOQUE COMÚN ==================== -->
       <section class="form-section" id="seccion-comun">
         <h2>1. Validación del problema y comportamiento actual</h2>
 
@@ -155,7 +167,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 2: EMPRENDIMIENTOS ==================== -->
+      <!-- ==================== PÁGINA 2: EMPRENDIMIENTOS ==================== -->
       <section class="form-section segmento-especifico" id="seccion-emprendimientos" data-segmento="Emprendimiento comercial">
         <h2>2. Emprendimientos comerciales</h2>
 
@@ -185,7 +197,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 3: PROYECTOS CULTURALES ==================== -->
+      <!-- ==================== PÁGINA 2 (alt): PROYECTOS CULTURALES ==================== -->
       <section class="form-section segmento-especifico" id="seccion-proyectos" data-segmento="Proyecto cultural">
         <h2>3. Proyectos culturales</h2>
 
@@ -215,7 +227,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 4: CLIENTES ==================== -->
+      <!-- ==================== PÁGINA 2 (alt): CLIENTES ==================== -->
       <section class="form-section segmento-especifico" id="seccion-clientes" data-segmento="Cliente o asistente">
         <h2>4. Clientes o asistentes</h2>
 
@@ -250,7 +262,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 5: PROVEEDORES ==================== -->
+      <!-- ==================== PÁGINA 2 (alt): PROVEEDORES ==================== -->
       <section class="form-section segmento-especifico" id="seccion-proveedores" data-segmento="Proveedor de emprendimientos">
         <h2>5. Proveedores de emprendimientos (opcional)</h2>
 
@@ -275,7 +287,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 6: INCONSISTENCIAS ==================== -->
+      <!-- ==================== PÁGINA 3: INCONSISTENCIAS ==================== -->
       <section class="form-section" id="seccion-inconsistencias">
         <h2>6. Preguntas de inconsistencia y evidencia</h2>
 
@@ -315,24 +327,52 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 7: VALORACIÓN DE MERCADO Y MODELO ==================== -->
+      <!-- ==================== PÁGINA 4: VALORACIÓN DE MERCADO ==================== -->
       <section class="form-section" id="seccion-valoracion">
         <h2>7. Valoración de mercado y modelo de negocio</h2>
+
+        <!-- ↓↓↓ NUEVO: párrafo introductorio ↓↓↓ -->
+        <p class="section-intro">
+          Estamos construyendo una aplicación que busca conectar de forma eficiente a
+          emprendimientos, proyectos culturales y asistentes, resolviendo los problemas
+          de coordinación, visibilidad y gestión que enfrentan en su día a día. Para
+          diseñar un modelo de negocio viable y priorizar las funcionalidades que
+          realmente aporten valor, necesitamos conocer tu valoración del mercado y las
+          prioridades que consideras clave.
+        </p>
+        <!-- ↑↑↑ fin del párrafo introductorio ↑↑↑ -->
 
         <label>
           7.1 ¿Cuántos emprendimientos, proyectos culturales o eventos cree que existen en su ciudad/nicho?
           <input type="text" name="proxy_mercado">
         </label>
 
+        <!-- ↓↓↓ 7.2: lista arrastrable ↓↓↓ -->
         <label>
-          7.2 ¿Qué segmento debería priorizar la beta: emprendimientos, proyectos culturales o clientes? Ordene del 1 al 3. *
-          <textarea name="prioridad_beta" rows="2" required></textarea>
+          7.2 ¿Qué segmento debería priorizar la beta? Arrastra los elementos para ordenarlos del 1 (más prioritario) al 3 (menos prioritario). *
         </label>
+        <ul class="sortable-list" id="prioridad-beta-list" data-hidden-input="prioridad_beta">
+          <li data-value="Emprendimientos"><span class="drag-handle">⠿</span><span class="item-number">1</span><span class="item-label">Emprendimientos</span></li>
+          <li data-value="Proyectos culturales"><span class="drag-handle">⠿</span><span class="item-number">2</span><span class="item-label">Proyectos culturales</span></li>
+          <li data-value="Clientes"><span class="drag-handle">⠿</span><span class="item-number">3</span><span class="item-label">Clientes</span></li>
+        </ul>
+        <input type="hidden" name="prioridad_beta" id="prioridad_beta">
+        <!-- ↑↑↑ fin 7.2 ↑↑↑ -->
 
+        <!-- ↓↓↓ 7.3: lista arrastrable ↓↓↓ -->
         <label>
-          7.3 ¿Qué modelo de negocio le parece más viable? Ordene: suscripción mensual de emprendimientos / licencia anual de proyectos / pago por evento / comisión por venta / freemium / otro. *
-          <textarea name="modelo_negocio" rows="3" required></textarea>
+          7.3 ¿Qué modelo de negocio le parece más viable? Arrastra los elementos para ordenarlos del 1 (más viable) al 6 (menos viable). *
         </label>
+        <ul class="sortable-list" id="modelo-negocio-list" data-hidden-input="modelo_negocio">
+          <li data-value="Suscripción mensual de emprendimientos"><span class="drag-handle">⠿</span><span class="item-number">1</span><span class="item-label">Suscripción mensual de emprendimientos</span></li>
+          <li data-value="Licencia anual de proyectos culturales"><span class="drag-handle">⠿</span><span class="item-number">2</span><span class="item-label">Licencia anual de proyectos culturales</span></li>
+          <li data-value="Pago por evento"><span class="drag-handle">⠿</span><span class="item-number">3</span><span class="item-label">Pago por evento</span></li>
+          <li data-value="Comisión por venta"><span class="drag-handle">⠿</span><span class="item-number">4</span><span class="item-label">Comisión por venta</span></li>
+          <li data-value="Freemium"><span class="drag-handle">⠿</span><span class="item-number">5</span><span class="item-label">Freemium</span></li>
+          <li data-value="Otro"><span class="drag-handle">⠿</span><span class="item-number">6</span><span class="item-label">Otro</span></li>
+        </ul>
+        <input type="hidden" name="modelo_negocio" id="modelo_negocio">
+        <!-- ↑↑↑ fin 7.3 ↑↑↑ -->
 
         <fieldset>
           <legend>7.4 ¿Qué función justificaría pagar en la beta? *</legend>
@@ -357,7 +397,7 @@
         </label>
       </section>
 
-      <!-- ==================== SECCIÓN 8: BETA Y FASES ==================== -->
+      <!-- ==================== PÁGINA 5: BETA ==================== -->
       <section class="form-section" id="seccion-beta">
         <h2>8. Beta (0–6 meses) y fases siguientes (10–12 meses)</h2>
 
@@ -392,11 +432,15 @@
         </label>
       </section>
 
-      <div class="form-actions">
-        <button type="submit" id="btn-enviar">Enviar entrevista</button>
-        <p id="mensaje-estado" role="status"></p>
+      <!-- ==================== NAVEGACIÓN PAGINADA ==================== -->
+      <div class="form-navigation">
+        <button type="button" id="btn-prev" class="nav-btn">← Anterior</button>
+        <span id="page-indicator">1 / 6</span>
+        <button type="button" id="btn-next" class="nav-btn">Siguiente →</button>
+        <button type="submit" id="btn-enviar" class="nav-btn nav-btn-primary" style="display: none;">Enviar entrevista</button>
       </div>
 
+      <p id="mensaje-estado" role="status"></p>
     </form>
   </main>
 
