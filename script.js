@@ -31,47 +31,54 @@ document.addEventListener("DOMContentLoaded", () => {
   // Ejecutar al cargar para asegurar estado inicial
   actualizarSeccionesPorSegmento();
 
-  // --- Envío con Formspree usando fetch (sin recargar la página) ---
   form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    // Validación manual mínima: si consentimiento = "No", no enviar
-    const consentimiento = form.querySelector('[name="consentimiento"]').value;
-    if (consentimiento === "No") {
-      mensajeEstado.textContent = "Si no acepta participar, no es necesario enviar el formulario.";
-      mensajeEstado.className = "error";
-      return;
-    }
+  // Validación: si consentimiento = "No", no enviar
+  const consentimiento = form.querySelector('[name="consentimiento"]').value;
+  if (consentimiento === "No") {
+    mensajeEstado.textContent =
+      "Si no acepta participar, no es necesario enviar el formulario.";
+    mensajeEstado.className = "error";
+    return;
+  }
 
-    btnEnviar.disabled = true;
-    btnEnviar.textContent = "Enviando…";
-    mensajeEstado.textContent = "";
+  btnEnviar.disabled = true;
+  btnEnviar.textContent = "Enviando…";
+  mensajeEstado.textContent = "";
+  mensajeEstado.className = "";
 
-    const formData = new FormData(form);
+  // Construir el cuerpo URL-encoded (Apps Script lo espera así)
+  const formData = new FormData(form);
+  const urlEncodedData = new URLSearchParams(formData);
 
-    try {
-      const respuesta = await fetch(form.action, {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" }
-      });
+  try {
+    // ⚠️ mode: "no-cors" es clave:
+    // - Apps Script redirige a googleusercontent.com
+    // - Con "no-cors" evitamos el error de CORS
+    // - La respuesta es "opaque" (no podemos leer el JSON)
+    // - Pero el script SÍ se ejecuta y guarda los datos
+    await fetch(form.action, {
+      method: "POST",
+      mode: "no-cors",
+      body: urlEncodedData
+    });
 
-      if (respuesta.ok) {
-        mensajeEstado.textContent = "✅ Entrevista enviada correctamente. ¡Gracias por participar!";
-        mensajeEstado.className = "exito";
-        form.reset();
-        actualizarSeccionesPorSegmento(); // ocultar secciones tras reset
-      } else {
-        const data = await respuesta.json();
-        mensajeEstado.textContent = "❌ Error: " + (data.error || "No se pudo enviar. Inténtalo de nuevo.");
-        mensajeEstado.className = "error";
-      }
-    } catch (error) {
-      mensajeEstado.textContent = "❌ Error de conexión. Revisa tu internet e inténtalo de nuevo.";
-      mensajeEstado.className = "error";
-    } finally {
-      btnEnviar.disabled = false;
-      btnEnviar.textContent = "Enviar entrevista";
-    }
+    // Si llegamos aquí, la petición se envió correctamente
+    mensajeEstado.textContent =
+      "✅ Entrevista enviada correctamente. ¡Gracias por participar!";
+    mensajeEstado.className = "exito";
+    form.reset();
+    actualizarSeccionesPorSegmento();
+
+  } catch (error) {
+    mensajeEstado.textContent =
+      "❌ Error de conexión. Revisa tu internet e inténtalo de nuevo.";
+    mensajeEstado.className = "error";
+  } finally {
+    btnEnviar.disabled = false;
+    btnEnviar.textContent = "Enviar entrevista";
+  }
+});
   });
 });
