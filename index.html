@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrevista estructurada · Proyectos culturales y emprendimientos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Entrevista</h1>
+    <p class="subtitle">
+      Plataforma de coordinación y vinculación de proyectos culturales y emprendimientos.
+      Duración estimada: 20–30 minutos. Los datos se usarán de forma agregada y confidencial.
+    </p>
+  </header>
+
+  <main>
+    <form id="entrevista-form" action="https://formspree.io/f/TU_FORM_ID" method="POST">
+
+      <!-- ==================== SECCIÓN 0: CONSENTIMIENTO Y CLASIFICACIÓN ==================== -->
+      <section class="form-section" id="seccion-consentimiento">
+        <h2>0. Consentimiento y clasificación</h2>
+
+        <label>
+          0.1 ¿Acepta participar en esta entrevista y que sus respuestas se usen de forma agregada y confidencial para validar el proyecto? *
+          <select name="consentimiento" required>
+            <option value="">Seleccione…</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+
+        <label>
+          0.2 ¿Qué segmento representa? *
+          <select name="segmento" id="segmento" required>
+            <option value="">Seleccione…</option>
+            <option value="Emprendimiento comercial">Emprendimiento comercial</option>
+            <option value="Proyecto cultural">Proyecto cultural</option>
+            <option value="Cliente o asistente">Cliente o asistente</option>
+            <option value="Proveedor de emprendimientos">Proveedor de emprendimientos</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+
+        <label>
+          0.3 Nombre o alias
+          <input type="text" name="nombre_alias">
+        </label>
+
+        <label>
+          0.4 Correo de contacto (opcional, solo si acepta seguimiento)
+          <input type="email" name="correo_contacto">
+        </label>
+
+        <label>
+          0.5 Teléfono o WhatsApp (opcional)
+          <input type="tel" name="telefono">
+        </label>
+
+        <label>
+          0.6 Ciudad/región y nicho o temática principal
+          <input type="text" name="ciudad_nicho">
+        </label>
+
+        <label>
+          0.7 ¿Cuánto tiempo lleva operando?
+          <select name="tiempo_operando">
+            <option value="">Seleccione…</option>
+            <option>Menos de 6 meses</option>
+            <option>6–12 meses</option>
+            <option>1–3 años</option>
+            <option>Más de 3 años</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 1: BLOQUE COMÚN ==================== -->
+      <section class="form-section" id="seccion-comun">
+        <h2>1. Validación del problema y comportamiento actual</h2>
+
+        <label>
+          1.1 Cuéntame la última vez que necesitó coordinar, buscar o vincularse con [emprendimientos / proyectos culturales / eventos]. ¿Qué pasó, paso a paso? *
+          <textarea name="ultima_vez" rows="4" required></textarea>
+        </label>
+
+        <label>
+          1.2 ¿Con qué frecuencia ocurre esa situación? *
+          <select name="frecuencia" required>
+            <option value="">Seleccione…</option>
+            <option>Semanal</option>
+            <option>Mensual</option>
+            <option>Cada 2–3 meses</option>
+            <option>Trimestral</option>
+            <option>Ocasional</option>
+            <option>Nunca</option>
+          </select>
+        </label>
+
+        <label>
+          1.3 ¿Cuánto tiempo le dedica hoy a resolverlo?
+          <input type="text" name="tiempo_dedicado" placeholder="Ej.: 3 horas por evento, 2 días al mes">
+        </label>
+
+        <label>
+          1.4 ¿Cuánto dinero gasta hoy en resolverlo?
+          <select name="dinero_gastado">
+            <option value="">Seleccione…</option>
+            <option>Nada</option>
+            <option>Menos de 100</option>
+            <option>100–500</option>
+            <option>500–1.000</option>
+            <option>Más de 1.000</option>
+            <option>No sé</option>
+          </select>
+        </label>
+
+        <fieldset>
+          <legend>1.5 ¿Qué hace hoy para resolverlo? *</legend>
+          <label><input type="checkbox" name="solucion_actual" value="WhatsApp"> WhatsApp</label>
+          <label><input type="checkbox" name="solucion_actual" value="Redes sociales"> Redes sociales</label>
+          <label><input type="checkbox" name="solucion_actual" value="Llamadas"> Llamadas</label>
+          <label><input type="checkbox" name="solucion_actual" value="Contactos personales"> Contactos personales</label>
+          <label><input type="checkbox" name="solucion_actual" value="Correo"> Correo</label>
+          <label><input type="checkbox" name="solucion_actual" value="Plataformas existentes"> Plataformas existentes</label>
+          <label><input type="checkbox" name="solucion_actual" value="No hace nada"> No hace nada</label>
+          <label><input type="checkbox" name="solucion_actual" value="Otro"> Otro</label>
+        </fieldset>
+
+        <label>
+          1.6 ¿Qué pasa si no lo resuelve? ¿Qué consecuencia concreta tiene? *
+          <textarea name="consecuencia" rows="3" required></textarea>
+        </label>
+
+        <label>
+          1.7 En una escala de 1 a 5, ¿qué tan grave es este problema para usted? *
+          <select name="gravedad" required>
+            <option value="">Seleccione…</option>
+            <option value="1">1 – No es problema</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5 – Crítico</option>
+          </select>
+        </label>
+
+        <label>
+          1.8 ¿Por qué eligió esa puntuación?
+          <textarea name="justificacion_gravedad" rows="2"></textarea>
+        </label>
+
+        <label>
+          1.9 ¿Ya ha pagado o pagaría por una solución a este problema? ¿Qué solución y cuánto?
+          <textarea name="disposicion_pago" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 2: EMPRENDIMIENTOS ==================== -->
+      <section class="form-section segmento-especifico" id="seccion-emprendimientos" data-segmento="Emprendimiento comercial">
+        <h2>2. Emprendimientos comerciales</h2>
+
+        <label>
+          2.1 ¿Qué productos ofrece y en qué categoría o temática?
+          <textarea name="emp_productos" rows="2"></textarea>
+        </label>
+
+        <label>
+          2.2 ¿Cuántos eventos culturales o ferias ha participado en los últimos 6 meses?
+          <input type="text" name="emp_eventos">
+        </label>
+
+        <label>
+          2.3 ¿Cómo consigue actualmente nuevos clientes o asistentes?
+          <textarea name="emp_captacion" rows="2"></textarea>
+        </label>
+
+        <label>
+          2.4 ¿Qué dolor concreto tiene al coordinar su participación en eventos?
+          <textarea name="emp_dolor" rows="2"></textarea>
+        </label>
+
+        <label>
+          2.5 ¿Pagaría una suscripción mensual por una plataforma que le conecte con proyectos culturales? ¿Cuánto?
+          <textarea name="emp_pago" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 3: PROYECTOS CULTURALES ==================== -->
+      <section class="form-section segmento-especifico" id="seccion-proyectos" data-segmento="Proyecto cultural">
+        <h2>3. Proyectos culturales</h2>
+
+        <label>
+          3.1 ¿Qué tipo de proyecto cultural es y qué eventos organiza?
+          <textarea name="proy_tipo" rows="2"></textarea>
+        </label>
+
+        <label>
+          3.2 ¿Cuántos eventos organiza al año y cuál es el aforo aproximado?
+          <input type="text" name="proy_eventos">
+        </label>
+
+        <label>
+          3.3 ¿Cómo recluta o selecciona emprendimientos para sus eventos?
+          <textarea name="proy_reclutamiento" rows="2"></textarea>
+        </label>
+
+        <label>
+          3.4 ¿Qué dificultad concreta enfrenta al encontrar emprendimientos adecuados?
+          <textarea name="proy_dificultad" rows="2"></textarea>
+        </label>
+
+        <label>
+          3.5 ¿Pagaría una licencia anual por una plataforma que le ayude a gestionar la vinculación con emprendimientos? ¿Cuánto?
+          <textarea name="proy_pago" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 4: CLIENTES ==================== -->
+      <section class="form-section segmento-especifico" id="seccion-clientes" data-segmento="Cliente o asistente">
+        <h2>4. Clientes o asistentes</h2>
+
+        <fieldset>
+          <legend>4.1 ¿Cómo se entera normalmente de eventos culturales? *</legend>
+          <label><input type="checkbox" name="cli_descubrimiento" value="Redes sociales"> Redes sociales</label>
+          <label><input type="checkbox" name="cli_descubrimiento" value="Amigos"> Amigos</label>
+          <label><input type="checkbox" name="cli_descubrimiento" value="WhatsApp"> WhatsApp</label>
+          <label><input type="checkbox" name="cli_descubrimiento" value="Carteles"> Carteles</label>
+          <label><input type="checkbox" name="cli_descubrimiento" value="Plataformas"> Plataformas</label>
+          <label><input type="checkbox" name="cli_descubrimiento" value="Otro"> Otro</label>
+        </fieldset>
+
+        <label>
+          4.2 Cuéntame sobre el último evento al que asistió. ¿Cómo lo descubrió y qué lo motivó a ir?
+          <textarea name="cli_ultimo_evento" rows="3"></textarea>
+        </label>
+
+        <label>
+          4.3 ¿Qué le gustaría poder hacer en una plataforma de eventos? (Favoritos, notificaciones, comprar, guardar, reseñas, nada, otro)
+          <textarea name="cli_funciones" rows="2"></textarea>
+        </label>
+
+        <label>
+          4.4 ¿Le interesaría recibir noticias de eventos sin crear cuenta? ¿Qué canal preferiría?
+          <textarea name="cli_noticias" rows="2"></textarea>
+        </label>
+
+        <label>
+          4.5 ¿Preferiría comprar un producto en el evento o después en una plataforma? ¿Por qué?
+          <textarea name="cli_compra" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 5: PROVEEDORES ==================== -->
+      <section class="form-section segmento-especifico" id="seccion-proveedores" data-segmento="Proveedor de emprendimientos">
+        <h2>5. Proveedores de emprendimientos (opcional)</h2>
+
+        <label>
+          5.1 ¿Qué productos o servicios ofrece a emprendimientos?
+          <textarea name="prov_productos" rows="2"></textarea>
+        </label>
+
+        <label>
+          5.2 ¿Cómo promociona hoy sus productos/servicios?
+          <textarea name="prov_promocion" rows="2"></textarea>
+        </label>
+
+        <label>
+          5.3 ¿Qué dolor tiene al llegar a emprendimientos?
+          <textarea name="prov_dolor" rows="2"></textarea>
+        </label>
+
+        <label>
+          5.4 ¿Pagaría por un espacio de promoción? ¿Cuánto y por qué?
+          <textarea name="prov_pago" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 6: INCONSISTENCIAS ==================== -->
+      <section class="form-section" id="seccion-inconsistencias">
+        <h2>6. Preguntas de inconsistencia y evidencia</h2>
+
+        <label>
+          6.1 Si dijo que el problema es grave, ¿puede dar un ejemplo concreto de los últimos 3 meses? *
+          <textarea name="evidencia_grave" rows="3" required></textarea>
+        </label>
+
+        <label>
+          6.2 Si dijo que no es un problema, ¿qué hace hoy y cuánto tiempo/dinero le cuesta?
+          <textarea name="evidencia_no_problema" rows="2"></textarea>
+        </label>
+
+        <label>
+          6.3 Si usa WhatsApp para coordinar, ¿cuántos grupos o chats activos tiene por evento?
+          <input type="text" name="whatsapp_grupos">
+        </label>
+
+        <label>
+          6.4 Si dijo que pagaría, ¿de qué presupuesto saldría ese pago y qué dejaría de pagar?
+          <textarea name="presupuesto_pago" rows="2"></textarea>
+        </label>
+
+        <label>
+          6.5 Si dijo que no pagaría, ¿qué tendría que pasar para que sí pagara?
+          <textarea name="condicion_pago" rows="2"></textarea>
+        </label>
+
+        <label>
+          6.6 ¿Qué alternativa usaría si esta plataforma no existiera? *
+          <textarea name="alternativa" rows="2" required></textarea>
+        </label>
+
+        <label>
+          6.7 ¿Qué le haría desconfiar de una plataforma como esta?
+          <textarea name="desconfianza" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 7: VALORACIÓN DE MERCADO Y MODELO ==================== -->
+      <section class="form-section" id="seccion-valoracion">
+        <h2>7. Valoración de mercado y modelo de negocio</h2>
+
+        <label>
+          7.1 ¿Cuántos emprendimientos, proyectos culturales o eventos cree que existen en su ciudad/nicho?
+          <input type="text" name="proxy_mercado">
+        </label>
+
+        <label>
+          7.2 ¿Qué segmento debería priorizar la beta: emprendimientos, proyectos culturales o clientes? Ordene del 1 al 3. *
+          <textarea name="prioridad_beta" rows="2" required></textarea>
+        </label>
+
+        <label>
+          7.3 ¿Qué modelo de negocio le parece más viable? Ordene: suscripción mensual de emprendimientos / licencia anual de proyectos / pago por evento / comisión por venta / freemium / otro. *
+          <textarea name="modelo_negocio" rows="3" required></textarea>
+        </label>
+
+        <fieldset>
+          <legend>7.4 ¿Qué función justificaría pagar en la beta? *</legend>
+          <label><input type="checkbox" name="funcion_pago" value="Conexión con proyectos"> Conexión con proyectos</label>
+          <label><input type="checkbox" name="funcion_pago" value="Invitaciones"> Invitaciones</label>
+          <label><input type="checkbox" name="funcion_pago" value="Mensajería"> Mensajería</label>
+          <label><input type="checkbox" name="funcion_pago" value="Gestión de eventos"> Gestión de eventos</label>
+          <label><input type="checkbox" name="funcion_pago" value="Reputación"> Reputación</label>
+          <label><input type="checkbox" name="funcion_pago" value="Analítica"> Analítica</label>
+          <label><input type="checkbox" name="funcion_pago" value="Catálogo"> Catálogo</label>
+          <label><input type="checkbox" name="funcion_pago" value="Otro"> Otro</label>
+        </fieldset>
+
+        <label>
+          7.5 ¿Qué rango de precio mensual para emprendimientos y anual para proyectos considera justo? *
+          <textarea name="rango_precio" rows="2" required></textarea>
+        </label>
+
+        <label>
+          7.6 ¿Qué métrica usaría para saber si la plataforma le aporta valor?
+          <textarea name="metrica_valor" rows="2"></textarea>
+        </label>
+      </section>
+
+      <!-- ==================== SECCIÓN 8: BETA Y FASES ==================== -->
+      <section class="form-section" id="seccion-beta">
+        <h2>8. Beta (0–6 meses) y fases siguientes (10–12 meses)</h2>
+
+        <label>
+          8.1 ¿Qué funcionalidad considera imprescindible en la beta de 6 meses?
+          <textarea name="beta_imprescindible" rows="2"></textarea>
+        </label>
+
+        <label>
+          8.2 ¿Estaría dispuesto a participar en un piloto durante la beta? ¿Con qué frecuencia podría dar feedback?
+          <textarea name="beta_participacion" rows="2"></textarea>
+        </label>
+
+        <label>
+          8.3 ¿Qué funcionalidad dejaría para la fase de 10–12 meses?
+          <textarea name="fase_10_12" rows="2"></textarea>
+        </label>
+
+        <label>
+          8.4 ¿Qué tan probable es que recomiende esta plataforma a un colega? (1–10)
+          <select name="nps">
+            <option value="">Seleccione…</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option>
+          </select>
+        </label>
+
+        <label>
+          8.5 Comentarios finales o feedback abierto
+          <textarea name="feedback_final" rows="3"></textarea>
+        </label>
+      </section>
+
+      <div class="form-actions">
+        <button type="submit" id="btn-enviar">Enviar entrevista</button>
+        <p id="mensaje-estado" role="status"></p>
+      </div>
+
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
