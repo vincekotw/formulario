@@ -1,0 +1,168 @@
+:root {
+  --color-fondo: #f9f7f4;
+  --color-tarjeta: #ffffff;
+  --color-primario: #2c3e50;
+  --color-acento: #e67e22;
+  --color-borde: #e0d6cc;
+  --radio: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-fondo);
+  color: #333;
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+header {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.9rem;
+  color: var(--color-primario);
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-section {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.form-section h2 {
+  font-size: 1.2rem;
+  color: var(--color-primario);
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fdfdfd;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-acento);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+fieldset {
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+}
+
+fieldset legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0 0.4rem;
+}
+
+fieldset label {
+  display: inline-block;
+  margin-right: 1.2rem;
+  margin-bottom: 0.4rem;
+  font-weight: 400;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+fieldset input[type="checkbox"] {
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+#btn-enviar {
+  background: var(--color-acento);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 2.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#btn-enviar:hover {
+  background: #cf6d1a;
+}
+
+#btn-enviar:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+#mensaje-estado {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  min-height: 1.4rem;
+}
+
+#mensaje-estado.exito { color: #1e7e34; }
+#mensaje-estado.error { color: #c0392b; }
+
+/* Ocultar secciones específicas hasta que se elija segmento */
+.segmento-especifico {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .form-section { padding: 1.2rem 1rem; }
+  header h1 { font-size: 1.5rem; }
+  fieldset label { display: block; margin-right: 0; }
+}
