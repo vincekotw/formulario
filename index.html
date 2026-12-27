@@ -25,7 +25,7 @@
         <h2>0. Consentimiento y clasificación</h2>
 
         <label>
-          0.1 ¿Acepta participar en esta entrevista y que sus respuestas se usen de forma agregada y confidencial para validar el proyecto? *
+          0.1 ¿Acepta participar en esta entrevista y que sus respuestas se usen de material del estudio y confidencial para validar el proyecto? *
           <select name="consentimiento" required>
             <option value="">Seleccione…</option>
             <option value="Sí">Sí</option>
@@ -37,7 +37,7 @@
         </p>
 
         <label>
-          0.2 ¿Qué segmento representa? *
+          0.2 ¿Qué grupo representa? *
           <select name="segmento" id="segmento" required>
             <option value="">Seleccione…</option>
             <option value="Emprendimiento comercial">Emprendimiento comercial</option>
@@ -49,7 +49,7 @@
         </label>
 
         <label>
-          0.3 Nombre o alias
+          0.3 Su nombre o alias
           <input type="text" name="nombre_alias">
         </label>
 
@@ -92,7 +92,7 @@
         <h2>1. Validación del problema y comportamiento actual</h2>
 
         <label>
-          1.1 Cuéntame la última vez que necesitó coordinar, buscar o vincularse con [emprendimientos / proyectos culturales / eventos]. ¿Qué pasó, paso a paso? *
+          1.1 Cuénteme la última vez que necesitó coordinar, buscar o vincularse con [emprendimientos / proyectos culturales / eventos]. ¿Qué ocurrio, paso a paso? *
           <textarea name="ultima_vez" rows="4" required></textarea>
         </label>
 
@@ -156,13 +156,9 @@
           </select>
         </label>
 
-        <label>
-          1.8 ¿Por qué eligió esa puntuación?
-          <textarea name="justificacion_gravedad" rows="2"></textarea>
-        </label>
 
         <label>
-          1.9 ¿Ya ha pagado o pagaría por una solución a este problema? ¿Qué solución y cuánto?
+          1.8 ¿Ya ha pagado o pagaría por una solución a este problema?
           <textarea name="disposicion_pago" rows="2"></textarea>
         </label>
       </section>
@@ -171,28 +167,25 @@
       <section class="form-section segmento-especifico" id="seccion-emprendimientos" data-segmento="Emprendimiento comercial">
         <h2>2. Emprendimientos comerciales</h2>
 
-        <label>
-          2.1 ¿Qué productos ofrece y en qué categoría o temática?
-          <textarea name="emp_productos" rows="2"></textarea>
-        </label>
+        
 
         <label>
-          2.2 ¿Cuántos eventos culturales o ferias ha participado en los últimos 6 meses?
+          2.1 ¿En cuántos eventos culturales o ferias ha participado en los últimos 6 meses?
           <input type="text" name="emp_eventos">
         </label>
 
         <label>
-          2.3 ¿Cómo consigue actualmente nuevos clientes o asistentes?
+          2.2 ¿Cómo consigue actualmente nuevos clientes o asistentes?
           <textarea name="emp_captacion" rows="2"></textarea>
         </label>
 
         <label>
-          2.4 ¿Qué dolor concreto tiene al coordinar su participación en eventos?
+          2.3 ¿Qué problematica concreta tiene al coordinar su participación en eventos?
           <textarea name="emp_dolor" rows="2"></textarea>
         </label>
 
         <label>
-          2.5 ¿Pagaría una suscripción mensual por una plataforma que le conecte con proyectos culturales? ¿Cuánto?
+          2.4 ¿Pagaría una suscripción mensual por una plataforma que le conecte con proyectos culturales?
           <textarea name="emp_pago" rows="2"></textarea>
         </label>
       </section>
@@ -207,7 +200,7 @@
         </label>
 
         <label>
-          3.2 ¿Cuántos eventos organiza al año y cuál es el aforo aproximado?
+          3.2 ¿Cuántos eventos organiza al año y cuál es el máximo de público aproximado?
           <input type="text" name="proy_eventos">
         </label>
 
@@ -222,7 +215,7 @@
         </label>
 
         <label>
-          3.5 ¿Pagaría una licencia anual por una plataforma que le ayude a gestionar la vinculación con emprendimientos? ¿Cuánto?
+          3.5 ¿Pagaría una licencia anual por una plataforma que le ayude a gestionar la vinculación con emprendimientos?
           <textarea name="proy_pago" rows="2"></textarea>
         </label>
       </section>
@@ -242,12 +235,12 @@
         </fieldset>
 
         <label>
-          4.2 Cuéntame sobre el último evento al que asistió. ¿Cómo lo descubrió y qué lo motivó a ir?
+          4.2 Cuénteme sobre el último evento al que asistió. ¿Cómo lo descubrió?
           <textarea name="cli_ultimo_evento" rows="3"></textarea>
         </label>
 
         <label>
-          4.3 ¿Qué le gustaría poder hacer en una plataforma de eventos? (Favoritos, notificaciones, comprar, guardar, reseñas, nada, otro)
+          4.3 ¿Qué le gustaría hacer en una plataforma de eventos?
           <textarea name="cli_funciones" rows="2"></textarea>
         </label>
 
@@ -277,12 +270,12 @@
         </label>
 
         <label>
-          5.3 ¿Qué dolor tiene al llegar a emprendimientos?
+          5.3 ¿Qué problematica tiene al llegar a emprendimientos?
           <textarea name="prov_dolor" rows="2"></textarea>
         </label>
 
         <label>
-          5.4 ¿Pagaría por un espacio de promoción? ¿Cuánto y por qué?
+          5.4 ¿Estaría dispuesto a pagar por un espacio de promoción?
           <textarea name="prov_pago" rows="2"></textarea>
         </label>
       </section>
@@ -297,7 +290,7 @@
         </label>
 
         <label>
-          6.2 Si dijo que no es un problema, ¿qué hace hoy y cuánto tiempo/dinero le cuesta?
+          6.2 Si dijo que no es un problema, ¿de qué vía lo soluciona hoy y cuánto tiempo/dinero le toma?
           <textarea name="evidencia_no_problema" rows="2"></textarea>
         </label>
 
@@ -307,22 +300,21 @@
         </label>
 
         <label>
-          6.4 Si dijo que pagaría, ¿de qué presupuesto saldría ese pago y qué dejaría de pagar?
-          <textarea name="presupuesto_pago" rows="2"></textarea>
+          6.4 Si dijo que estariía dispuesto a pagar, seleccione que escala pagaría
+          <select name="presupuesto_pago">
+            <option value="">Seleccione…</option>
+            <option value="1">menos de 100 CUP</option>
+            <option value="2">100 - 500 CUP</option>
+            <option value="3">500 - 1000 CUP</option>
+            <option value="4">1000 - 2000 CUP</option>
+            <option value="5">más de 2000 CUP</option>
+          </select>
+          
         </label>
 
-        <label>
-          6.5 Si dijo que no pagaría, ¿qué tendría que pasar para que sí pagara?
-          <textarea name="condicion_pago" rows="2"></textarea>
-        </label>
 
         <label>
-          6.6 ¿Qué alternativa usaría si esta plataforma no existiera? *
-          <textarea name="alternativa" rows="2" required></textarea>
-        </label>
-
-        <label>
-          6.7 ¿Qué le haría desconfiar de una plataforma como esta?
+          6.5 ¿Qué le haría desconfiar de una plataforma como esta?
           <textarea name="desconfianza" rows="2"></textarea>
         </label>
       </section>
@@ -343,13 +335,13 @@
         <!-- ↑↑↑ fin del párrafo introductorio ↑↑↑ -->
 
         <label>
-          7.1 ¿Cuántos emprendimientos, proyectos culturales o eventos cree que existen en su ciudad/nicho?
+          7.1 ¿Cuántos emprendimientos, proyectos culturales o eventos cree que existen en su ciudad?
           <input type="text" name="proxy_mercado">
         </label>
 
         <!-- ↓↓↓ 7.2: lista arrastrable ↓↓↓ -->
         <label>
-          7.2 ¿Qué segmento debería priorizar la beta? Arrastra los elementos para ordenarlos del 1 (más prioritario) al 3 (menos prioritario). *
+          7.2 ¿Qué grupo debería priorizar la beta? Arrastra los elementos para ordenarlos del 1 (más prioritario) al 3 (menos prioritario). *
         </label>
         <ul class="sortable-list" id="prioridad-beta-list" data-hidden-input="prioridad_beta">
           <li data-value="Emprendimientos"><span class="drag-handle">⠿</span><span class="item-number">1</span><span class="item-label">Emprendimientos</span></li>
@@ -374,17 +366,23 @@
         <input type="hidden" name="modelo_negocio" id="modelo_negocio">
         <!-- ↑↑↑ fin 7.3 ↑↑↑ -->
 
-        <fieldset>
-          <legend>7.4 ¿Qué función justificaría pagar en la beta? *</legend>
-          <label><input type="checkbox" name="funcion_pago" value="Conexión con proyectos"> Conexión con proyectos</label>
-          <label><input type="checkbox" name="funcion_pago" value="Invitaciones"> Invitaciones</label>
-          <label><input type="checkbox" name="funcion_pago" value="Mensajería"> Mensajería</label>
-          <label><input type="checkbox" name="funcion_pago" value="Gestión de eventos"> Gestión de eventos</label>
-          <label><input type="checkbox" name="funcion_pago" value="Reputación"> Reputación</label>
-          <label><input type="checkbox" name="funcion_pago" value="Analítica"> Analítica</label>
-          <label><input type="checkbox" name="funcion_pago" value="Catálogo"> Catálogo</label>
-          <label><input type="checkbox" name="funcion_pago" value="Otro"> Otro</label>
-        </fieldset>
+        <fieldset class="max-selection" data-max="3" data-name="funcion_pago">
+  <legend>
+    7.4 ¿Qué función justificaría participar en la beta? *
+    <span class="max-hint">(máximo 3)</span>
+  </legend>
+
+  <label><input type="checkbox" name="funcion_pago" value="Conexión con proyectos" required> Conexión con proyectos</label>
+  <label><input type="checkbox" name="funcion_pago" value="Invitaciones"> Invitaciones</label>
+  <label><input type="checkbox" name="funcion_pago" value="Mensajería"> Mensajería</label>
+  <label><input type="checkbox" name="funcion_pago" value="Gestión de eventos"> Gestión de eventos</label>
+  <label><input type="checkbox" name="funcion_pago" value="Reputación"> Reputación</label>
+  <label><input type="checkbox" name="funcion_pago" value="Analítica"> Analítica</label>
+  <label><input type="checkbox" name="funcion_pago" value="Catálogo"> Catálogo</label>
+  <label><input type="checkbox" name="funcion_pago" value="Otro"> Otro</label>
+
+  <p class="selection-counter" aria-live="polite">0 / 3 seleccionadas</p>
+</fieldset>
 
         <label>
           7.5 ¿Qué rango de precio mensual para emprendimientos y anual para proyectos considera justo? *
@@ -392,7 +390,7 @@
         </label>
 
         <label>
-          7.6 ¿Qué métrica usaría para saber si la plataforma le aporta valor?
+          7.6 ¿Qué medida de satisfacción usaría para saber si la plataforma le aporta valor?
           <textarea name="metrica_valor" rows="2"></textarea>
         </label>
       </section>
@@ -407,24 +405,27 @@
         </label>
 
         <label>
-          8.2 ¿Estaría dispuesto a participar en un piloto durante la beta? ¿Con qué frecuencia podría dar feedback?
+          8.2 ¿Estaría dispuesto a participar durante la beta? 
           <textarea name="beta_participacion" rows="2"></textarea>
         </label>
-
+        
         <label>
-          8.3 ¿Qué funcionalidad dejaría para la fase de 10–12 meses?
+          8.3 ¿Con qué frecuencia podría dar feedback?
+          <select name="feedback_participacion" rows="2">
+          <option value="">Seleccione…</option>
+            <option value="1">diario</option>
+            <option value="2">varios días a la semana</option>
+            <option value="3">semanal</option>
+            <option value="4">mensual</option>
+          </select>
+        </label>
+        
+        <label>
+          8.4 ¿Qué funcionalidad dejaría para la fase de 10–12 meses?
           <textarea name="fase_10_12" rows="2"></textarea>
         </label>
 
-        <label>
-          8.4 ¿Qué tan probable es que recomiende esta plataforma a un colega? (1–10)
-          <select name="nps">
-            <option value="">Seleccione…</option>
-            <option>1</option><option>2</option><option>3</option><option>4</option>
-            <option>5</option><option>6</option><option>7</option><option>8</option>
-            <option>9</option><option>10</option>
-          </select>
-        </label>
+        
 
         <label>
           8.5 Comentarios finales o feedback abierto
